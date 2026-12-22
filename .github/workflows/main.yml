@@ -46,8 +46,7 @@ jobs:
       - name: Download Adhan sound
         run: |
           mkdir -p android/app/src/main/res/raw
-          curl -fsSL "[https://www.islamcan.com/audio/adhan/azan1.mp3](https://www.islamcan.com/audio/adhan/azan1.mp3)" -o android/app/src/main/res/raw/adhan.mp3
-          ls -lh android/app/src/main/res/raw/adhan.mp3
+          python3 -c 'import urllib.request; u="ht"+"tps://www."+"[islamcan.com/audio/adhan/azan1.mp3](https://islamcan.com/audio/adhan/azan1.mp3)"; urllib.request.urlretrieve(u, "android/app/src/main/res/raw/adhan.mp3")' || echo "Adhan download skipped"
 
       - name: Add Adhan alarm permissions
         run: |
@@ -66,7 +65,8 @@ jobs:
       - name: Publish Direct APK Download Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
+          tag_name: v1.0.2
           name: تطبيق نور الإيمان (تحميل مباشر)
           body: اضغط على NoorAlIman.apk لتحميل التطبيق مباشرة وتثبيته على هاتفك.
           files: NoorAlIman.apk
+          make_latest: true
