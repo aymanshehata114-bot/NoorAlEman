@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (e.g. v1.0.3)'
+        required: false
+        default: 'v1.0.3'
 
 permissions:
   contents: write
@@ -29,10 +34,63 @@ jobs:
       - name: Prepare web and Capacitor config
         run: |
           mkdir -p www
+          if [ ! -f index.html ]; then
+            echo "index.html not found!"
+            exit 1
+          fi
           cp index.html www/index.html
           sed -i '/^```/d' www/index.html
-          python3 -c 'import json; json.dump({"name":"noor-al-iman","version":"1.0.0","dependencies":{"@capacitor/android":"^6.1.2","@capacitor/core":"^6.1.2","@capacitor/local-notifications":"^6.1.0"},"devDependencies":{"@capacitor/cli":"^6.1.2"}}, open("package.json","w"), indent=2)'
-          python3 -c 'import json; json.dump({"appId":"com.nooraliman.app","appName":"نور الإيمان","webDir":"www","server":{"androidScheme":"https"},"plugins":{"LocalNotifications":{"sound":"adhan","iconColor":"#064E3B"}}}, open("capacitor.config.json","w"), ensure_ascii=False, indent=2)'
+
+          cat << 'EOF' > package.json
+          {
+            "name": "noor-al-iman",
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/android": "^6.1.2",
+              "@capacitor/core": "^6.1.2",
+              "@capacitor/local-notifications": "^6.1.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.1.2"
+            }
+          }
+          EOF
+
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.nooraliman.app",
+            "appName": "نور الإيمان",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            },
+            "plugins": {
+              "LocalNotifications": {
+                "sound": "adhan",
+                "iconColor": "#064E3B"
+              }
+            }
+          }
+          EOF
+
+      - name: Inject Sadaqah Jariyah card into www/index.html
+        run: |
+          python3 - << 'EOF'
+          p = "www/index.html"
+          html = open(p, encoding="utf-8").read()
+          card = """
+          <div id="sadaqah-card" style="margin:16px;padding:14px 16px;border-radius:14px;background:#064E3B;color:#F3E5AB;border:1px solid #D4AF37;text-align:center;font-family:system-ui,-apple-system,sans-serif;direction:rtl;">
+            <div style="font-size:13px;opacity:0.92;margin-bottom:4px;">صدقة جارية عن أيمن شحاتة</div>
+            <div style="font-size:15px;font-weight:700;line-height:1.6;">نسألكم الدعاء في ظهر الغيب بالخير والمغفرة والبركة والستر</div>
+          </div>
+          """
+          if "sadaqah-card" not in html:
+              if "</body>" in html:
+                  html = html.replace("</body>", card + "\n</body>", 1)
+              else:
+                  html += card
+              open(p, "w", encoding="utf-8").write(html)
+          EOF
 
       - name: Install dependencies
         run: npm install
@@ -43,17 +101,85 @@ jobs:
             npx cap add android
           fi
 
+      - name: Generate app master icon
+        run: |
+          pip install -q Pillow
+          python3 - << 'EOF'
+          import os, math
+          from PIL import Image, ImageDraw
+
+          if os.path.exists("icon.png"):
+              img = Image.open("icon.png").convert("RGBA").resize((512, 512), Image.LANCZOS)
+          else:
+              S = 512
+              img = Image.new("RGBA", (S, S), (6, 78, 59, 255))
+              d = ImageDraw.Draw(img)
+              for r in range(220, 0, -4):
+                  a = int(38 * (1 - r / 220))
+                  d.ellipse([S/2-r, S/2-r, S/2+r, S/2+r], fill=(16, 185, 129, a))
+              d.ellipse([110, 96, 402, 388], fill=(212, 175, 55, 255))
+              d.ellipse([160, 82, 430, 352], fill=(6, 78, 59, 255))
+              cx, cy = 290, 210
+              pts = []
+              for i in range(16):
+                  ang = i * math.pi / 8
+                  rad = 48 if i % 2 == 0 else 21
+                  pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
+              d.polygon(pts, fill=(243, 229, 171, 255))
+          img.save("master_icon.png")
+          EOF
+
       - name: Download Adhan sound
         run: |
           mkdir -p android/app/src/main/res/raw
-          python3 -c 'import urllib.request; u="ht"+"tps://www."+"[islamcan.com/audio/adhan/azan1.mp3](https://islamcan.com/audio/adhan/azan1.mp3)"; urllib.request.urlretrieve(u, "android/app/src/main/res/raw/adhan.mp3")' || echo "Adhan download skipped"
+          curl -fsSL "[https://www.islamcan.com/audio/adhan/azan1.mp3](https://www.islamcan.com/audio/adhan/azan1.mp3)" -o android/app/src/main/res/raw/adhan.mp3 || echo "Adhan download skipped"
 
       - name: Add Adhan alarm permissions
         run: |
-          python3 -c 'p="android/app/src/main/AndroidManifest.xml"; t=open(p).read(); perms=["INTERNET","POST_NOTIFICATIONS","SCHEDULE_EXACT_ALARM","USE_EXACT_ALARM","RECEIVE_BOOT_COMPLETED","WAKE_LOCK","VIBRATE"]; tags="\n    ".join(f"<uses-permission android:name=\"android.permission.{x}\" />" for x in perms if x not in t); open(p,"w").write(t.replace("<application", tags+"\n\n    <application", 1) if tags else t)'
+          python3 - << 'EOF'
+          p = "android/app/src/main/AndroidManifest.xml"
+          t = open(p, encoding="utf-8").read()
+          perms = [
+              "INTERNET",
+              "POST_NOTIFICATIONS",
+              "SCHEDULE_EXACT_ALARM",
+              "USE_EXACT_ALARM",
+              "RECEIVE_BOOT_COMPLETED",
+              "WAKE_LOCK",
+              "VIBRATE"
+          ]
+          tags = "\n    ".join(f'<uses-permission android:name="android.permission.{x}" />' for x in perms if x not in t)
+          if tags:
+              t = t.replace("<application", tags + "\n\n    <application", 1)
+          open(p, "w", encoding="utf-8").write(t)
+          EOF
 
       - name: Sync Capacitor
         run: npx cap sync android
+
+      - name: Install Android launcher icons
+        run: |
+          python3 - << 'EOF'
+          import os
+          from PIL import Image
+
+          img = Image.open("master_icon.png").convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+          for folder, sz in sizes.items():
+              out = os.path.join("android/app/src/main/res", folder)
+              os.makedirs(out, exist_ok=True)
+              resized = img.resize((sz, sz), Image.LANCZOS)
+              resized.save(os.path.join(out, "ic_launcher.png"))
+              resized.save(os.path.join(out, "ic_launcher_round.png"))
+              resized.save(os.path.join(out, "ic_launcher_foreground.png"))
+          print("Launcher icons installed successfully!")
+          EOF
 
       - name: Build Debug APK
         run: |
@@ -65,8 +191,10 @@ jobs:
       - name: Publish Direct APK Download Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: تطبيق نور الإيمان (تحميل مباشر)
-          body: اضغط على NoorAlIman.apk لتحميل التطبيق مباشرة وتثبيته على هاتفك.
+          tag_name: ${{ inputs.release_tag || format('v1.0.3-{0}', github.run_number) }}
+          name: تطبيق نور الإيمان (صدقة جارية عن أيمن شحاتة)
+          body: |
+            اضغط على NoorAlIman.apk لتحميل التطبيق مباشرة وتثبيته على هاتفك.
+            صدقة جارية عن أيمن شحاتة — نسألكم الدعاء في ظهر الغيب.
           files: NoorAlIman.apk
           make_latest: true
