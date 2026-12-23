@@ -149,7 +149,20 @@
     <main class="flex-1 px-4 pt-4 pb-24 overflow-y-auto">
 
       <!-- VIEW: HOME -->
-      <section id="view-home" class="view-section view-animate space-y-4">
+      <section id="view-home" class="view-section view-animate space-y-3">
+        <!-- Ornamental Sadaqah Jariyah Plaque -->
+        <div class="relative overflow-hidden bg-gradient-to-l from-[#042F2E] via-emeraldDeep to-[#042F2E] border border-goldAccent/60 rounded-2xl px-4 py-3 text-center shadow-md">
+          <div class="absolute inset-1 border border-goldAccent/25 rounded-xl pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-center gap-2">
+            <span class="text-goldAccent text-xs">✦</span>
+            <p class="font-quran text-lg font-bold text-goldSoft tracking-wide leading-tight">
+              صدقة جارية باسم أيمن محمد
+            </p>
+            <span class="text-goldAccent text-xs">✦</span>
+          </div>
+          <p class="relative z-10 text-[10px] text-emerald-100/80 mt-0.5">اللهم اجعله علماً يُنتفع به واجعله في ميزان حسناته</p>
+        </div>
+
         <!-- Hero Prayer Card -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emeraldDeep via-emerald-800 to-teal-900 text-white p-5 shadow-lg islamic-pattern">
           <div class="relative z-10">
@@ -186,36 +199,52 @@
         <div>
           <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-2.5">الأقسام السريعة</h3>
           <div class="grid grid-cols-4 gap-2.5">
-            <button type="button" data-nav="quran" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emeraldMid dark:text-emerald-300 flex items-center justify-center text-lg">📖</span>
+            <button type="button" data-nav="quran" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              </span>
               <span class="text-[11px] font-bold">القرآن</span>
             </button>
-            <button type="button" data-nav="azkar" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 flex items-center justify-center text-lg">🤲</span>
+            <button type="button" data-nav="azkar" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+              </span>
               <span class="text-[11px] font-bold">الأذكار</span>
             </button>
-            <button type="button" data-nav="tasbeeh" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 flex items-center justify-center text-lg">📿</span>
+            <button type="button" data-nav="tasbeeh" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </span>
               <span class="text-[11px] font-bold">السبحة</span>
             </button>
-            <button type="button" data-nav="tools" data-tool="qibla" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 flex items-center justify-center text-lg">🧭</span>
+            <button type="button" data-nav="tools" data-tool="qibla" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="16,8 14,14 8,16 10,10"/></svg>
+              </span>
               <span class="text-[11px] font-bold">القبلة</span>
             </button>
-            <button type="button" data-nav="tools" data-tool="names" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 flex items-center justify-center text-lg">✨</span>
+            <button type="button" data-nav="tools" data-tool="names" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+              </span>
               <span class="text-[11px] font-bold">الأسماء</span>
             </button>
-            <button type="button" data-nav="tools" data-tool="zakat" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-yellow-100 dark:bg-yellow-950/80 text-yellow-700 dark:text-yellow-300 flex items-center justify-center text-lg">🪙</span>
+            <button type="button" data-nav="tools" data-tool="zakat" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 2-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>
+              </span>
               <span class="text-[11px] font-bold">الزكاة</span>
             </button>
-            <button type="button" data-nav="tools" data-tool="tracker" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 flex items-center justify-center text-lg">✅</span>
+            <button type="button" data-nav="tools" data-tool="tracker" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+              </span>
               <span class="text-[11px] font-bold">العبادات</span>
             </button>
-            <button type="button" id="btn-resume-quran" class="tap-btn bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-emeraldMid/50 transition">
-              <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-lg">🔖</span>
+            <button type="button" id="btn-resume-quran" class="tap-btn bg-white dark:bg-slate-900 border border-goldAccent/30 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm hover:border-goldAccent transition">
+              <span class="w-10 h-10 rounded-xl bg-emeraldDeep/10 dark:bg-emerald-950 text-emeraldDeep dark:text-goldSoft flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+              </span>
               <span class="text-[11px] font-bold">علامتي</span>
             </button>
           </div>
@@ -415,13 +444,21 @@
             <h3 class="text-base font-extrabold text-emeraldDeep dark:text-emerald-300">اتجاه القبلة</h3>
             <p id="qibla-city-info" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
           </div>
+          <div id="qibla-align-badge" class="hidden inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep dark:bg-emerald-950 dark:text-emerald-300 border border-emeraldMid/40">
+            أنت الآن باتجاه القبلة ✓
+          </div>
           <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
-            <div class="absolute inset-0 rounded-full border-4 border-emeraldDeep/15 dark:border-emerald-400/20 bg-creamBg dark:bg-slate-800/70 shadow-inner"></div>
-            <span class="absolute top-2 text-xs font-extrabold text-rose-600">ش</span>
-            <span class="absolute bottom-2 text-xs font-bold text-slate-400">ج</span>
-            <span class="absolute right-3 text-xs font-bold text-slate-400">ق</span>
-            <span class="absolute left-3 text-xs font-bold text-slate-400">غ</span>
-            <div id="qibla-needle" class="absolute inset-0 flex items-center justify-center transition-transform duration-500">
+            <!-- Fixed top indicator pointer -->
+            <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[8px] border-r-[8px] border-t-[12px] border-l-transparent border-r-transparent border-t-goldAccent z-20"></div>
+            <!-- Rotating compass dial -->
+            <div id="compass-dial" class="absolute inset-0 rounded-full border-4 border-emeraldDeep/15 dark:border-emerald-400/20 bg-creamBg dark:bg-slate-800/70 shadow-inner transition-transform duration-150">
+              <span class="absolute top-2 left-1/2 -translate-x-1/2 text-xs font-extrabold text-rose-600">ش</span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-slate-400">ج</span>
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">ق</span>
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">غ</span>
+            </div>
+            <!-- Qibla needle -->
+            <div id="qibla-needle" class="absolute inset-0 flex items-center justify-center transition-transform duration-150">
               <div class="w-1.5 h-36 relative">
                 <div class="w-0 h-0 border-l-[10px] border-r-[10px] border-b-[28px] border-l-transparent border-r-transparent border-b-emeraldMid absolute -top-2 left-1/2 -translate-x-1/2"></div>
                 <div class="w-1.5 h-16 bg-emeraldMid absolute top-4 left-1/2 -translate-x-1/2 rounded-full"></div>
@@ -431,11 +468,25 @@
             </div>
             <div class="w-4 h-4 rounded-full bg-emeraldDeep border-2 border-white z-10"></div>
           </div>
-          <p class="text-sm font-bold">الزاوية من الشمال: <span id="qibla-angle" class="text-emeraldMid dark:text-emerald-300 font-mono">—</span></p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">وجّه أعلى الهاتف نحو اتجاه الشمال الجغرافي لتحديد اتجاه الكعبة المشرفة بدقة، أو اضغط بالأسفل لاستخدام موقعك الحالي.</p>
-          <button type="button" id="btn-qibla-gps" class="bg-emeraldDeep text-white text-xs font-bold px-4 py-2.5 rounded-xl tap-btn">
-            تحديث بموقعي الحالي (GPS)
-          </button>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2">
+              <p class="text-[10px] text-slate-500">زاوية القبلة</p>
+              <strong id="qibla-angle" class="text-emeraldMid dark:text-emerald-300 font-mono">—</strong>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2">
+              <p class="text-[10px] text-slate-500">اتجاه هاتفك</p>
+              <strong id="compass-heading" class="text-amber-700 dark:text-goldSoft font-mono">ثابت</strong>
+            </div>
+          </div>
+          <p id="compass-status" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">اضغط «تشغيل البوصلة الحية» ثم حرّك الهاتف في الهواء بشكل رقم 8 لمعايرة الحساس.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-start-compass" class="bg-goldAccent text-emeraldDeep text-xs font-extrabold px-3 py-2.5 rounded-xl tap-btn">
+              تشغيل البوصلة الحية
+            </button>
+            <button type="button" id="btn-qibla-gps" class="bg-emeraldDeep text-white text-xs font-bold px-3 py-2.5 rounded-xl tap-btn">
+              تحديث موقعي (GPS)
+            </button>
+          </div>
         </div>
 
         <!-- 99 Names Panel -->
@@ -499,6 +550,9 @@
             <span id="notif-permission-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">غير مفعّل</span>
           </div>
 
+          <div id="native-schedule-status" class="text-[11px] font-bold text-center rounded-xl py-2 px-3 bg-emerald-50 dark:bg-emerald-950/50 text-emeraldDeep dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-900">
+            حالة منبّهات الأذان: جاهز للجدولة التلقائية
+          </div>
           <button type="button" id="btn-enable-notifs" class="w-full bg-emeraldDeep text-white font-bold text-xs py-2.5 rounded-2xl tap-btn shadow-sm">
             تفعيل إشعارات المتصفح والصوت
           </button>
@@ -1054,7 +1108,7 @@
           ? 'tool-tab px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 bg-emeraldDeep text-white shadow-sm'
           : 'tool-tab px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800';
       });
-      if (tab === 'qibla') updateQiblaUI();
+      if (tab === 'qibla') { updateQiblaUI(); if (!compassActive && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') startLiveCompass(); }
     }
     document.querySelectorAll('.tool-tab').forEach(btn => {
       btn.addEventListener('click', () => switchToolTab(btn.dataset.toolTab));
@@ -1171,6 +1225,9 @@
             store.set('city_id', found.id);
             document.getElementById('city-modal').classList.add('hidden');
             fetchPrayerTimes();
+    if (typeof scheduleNativeAdhanNotifications === 'function') {
+      scheduleNativeAdhanNotifications();
+    }
             updateQiblaUI();
             showToast(`تم اختيار ${found.name}`);
           }
@@ -1517,27 +1574,137 @@
       return (bearing + 360) % 360;
     }
 
+    let currentQiblaAngle = 136;
+    let currentHeading = 0;
+    let compassActive = false;
+    let displayDialDeg = 0;
+    let displayNeedleDeg = 136;
+
+    function shortestStep(current, target) {
+      const delta = ((target - current + 540) % 360) - 180;
+      return current + delta;
+    }
+
+    function applyCompassRotation() {
+      const dial = document.getElementById('compass-dial');
+      const needle = document.getElementById('qibla-needle');
+      const badge = document.getElementById('qibla-align-badge');
+      const headingEl = document.getElementById('compass-heading');
+      if (!dial || !needle) return;
+      if (compassActive) {
+        displayDialDeg = shortestStep(displayDialDeg, -currentHeading);
+        const relQibla = (currentQiblaAngle - currentHeading + 360) % 360;
+        displayNeedleDeg = shortestStep(displayNeedleDeg, relQibla);
+        dial.style.transform = `rotate(${displayDialDeg}deg)`;
+        needle.style.transform = `rotate(${displayNeedleDeg}deg)`;
+        if (headingEl) headingEl.textContent = `${Math.round(currentHeading)}°`;
+        const aligned = relQibla <= 7 || relQibla >= 353;
+        if (badge) badge.classList.toggle('hidden', !aligned);
+      } else {
+        displayDialDeg = 0;
+        displayNeedleDeg = shortestStep(displayNeedleDeg, currentQiblaAngle);
+        dial.style.transform = 'rotate(0deg)';
+        needle.style.transform = `rotate(${displayNeedleDeg}deg)`;
+        if (headingEl) headingEl.textContent = 'اضغط تشغيل';
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    let smoothSin = 0;
+    let smoothCos = 1;
+    let gotAbsoluteEvent = false;
+    let compassInitialized = false;
+
+    function handleDeviceOrientation(e) {
+      if (e.type === 'deviceorientationabsolute') gotAbsoluteEvent = true;
+      if (e.type === 'deviceorientation' && gotAbsoluteEvent) return;
+
+      let rawHeading = null;
+      if (typeof e.webkitCompassHeading === 'number') {
+        rawHeading = e.webkitCompassHeading;
+      } else if (typeof e.alpha === 'number') {
+        rawHeading = (360 - e.alpha) % 360;
+      }
+      if (rawHeading === null || Number.isNaN(rawHeading)) return;
+
+      const rad = rawHeading * Math.PI / 180;
+      if (!compassInitialized) {
+        smoothSin = Math.sin(rad);
+        smoothCos = Math.cos(rad);
+        compassInitialized = true;
+      } else {
+        const alpha = 0.16; // low-pass smoothing factor to stop jitter
+        smoothSin = smoothSin * (1 - alpha) + Math.sin(rad) * alpha;
+        smoothCos = smoothCos * (1 - alpha) + Math.cos(rad) * alpha;
+      }
+      currentHeading = (Math.atan2(smoothSin, smoothCos) * 180 / Math.PI + 360) % 360;
+      compassActive = true;
+      applyCompassRotation();
+      const st = document.getElementById('compass-status');
+      if (st) st.textContent = 'البوصلة الحية شغالة بنعومة — لف بهاتفك حتى يشير السهم الأخضر للأعلى عند 🕋';
+    }
+
+    async function startLiveCompass() {
+      const st = document.getElementById('compass-status');
+      try {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== 'granted') {
+            if (st) st.textContent = 'لم يتم منح صلاحية البوصلة.';
+            return;
+          }
+        }
+        window.removeEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+        window.removeEventListener('deviceorientation', handleDeviceOrientation, true);
+        window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+        window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+        if (st) st.textContent = 'تم تشغيل الحساس — حرّك الهاتف في الهواء بشكل رقم 8 لمعايرة البوصلة';
+        showToast('تم تشغيل البوصلة الحية');
+      } catch {
+        if (st) st.textContent = 'هاتفك أو المتصفح لا يدعم حساس البوصلة — وجّه أعلى الهاتف للشمال واتبع الزاوية.';
+      }
+    }
+
+    const startCompassBtn = document.getElementById('btn-start-compass');
+    if (startCompassBtn) startCompassBtn.addEventListener('click', startLiveCompass);
+
     function updateQiblaUI(customCoords) {
       const lat = customCoords ? customCoords.lat : state.city.lat;
       const lng = customCoords ? customCoords.lng : state.city.lng;
       const label = customCoords ? 'موقعك الحالي (GPS)' : state.city.name;
-      const angle = calculateQibla(lat, lng);
+      currentQiblaAngle = calculateQibla(lat, lng);
       document.getElementById('qibla-city-info').textContent = `محسوب لـ: ${label}`;
-      document.getElementById('qibla-angle').textContent = `${angle.toFixed(1)}°`;
-      document.getElementById('qibla-needle').style.transform = `rotate(${angle}deg)`;
+      document.getElementById('qibla-angle').textContent = `${currentQiblaAngle.toFixed(1)}°`;
+      applyCompassRotation();
     }
 
     document.getElementById('btn-qibla-gps').addEventListener('click', () => {
+      const btn = document.getElementById('btn-qibla-gps');
+      const st = document.getElementById('compass-status');
       if (!navigator.geolocation) {
+        if (st) st.textContent = 'تحديد الموقع (GPS) غير مدعوم هنا — اختر مدينتك من الأعلى.';
         showToast('المتصفح لا يدعم تحديد الموقع');
         return;
       }
+      const origText = btn.textContent;
+      btn.textContent = 'جاري تحديد موقعك...';
+      btn.disabled = true;
       navigator.geolocation.getCurrentPosition(
         pos => {
-          updateQiblaUI({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-          showToast('تم تحديث اتجاه القبلة حسب موقعك');
+          btn.textContent = origText;
+          btn.disabled = false;
+          const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          updateQiblaUI(coords);
+          if (st) st.textContent = `تم تحديد موقعك بنجاح (${coords.lat.toFixed(3)}, ${coords.lng.toFixed(3)})`;
+          showToast('تم تحديث اتجاه القبلة حسب موقعك الحالي ✓');
         },
-        () => showToast('تعذر الوصول للموقع — استخدم المدينة المختارة')
+        err => {
+          btn.textContent = origText;
+          btn.disabled = false;
+          if (st) st.textContent = 'تعذر الوصول للـ GPS (فعّل إذن الموقع من إعدادات الهاتف أو اختر مدينتك من الأعلى).';
+          showToast('تعذر الوصول للموقع — تأكد من تفعيل GPS وصلاحية الموقع');
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     });
 
@@ -1756,6 +1923,7 @@
       }
       showToast('تم تفعيل إعدادات التنبيه والأذان');
     });
+    
     document.getElementById('btn-test-adhan').addEventListener('click', () => {
       const next = getNextPrayerInfo();
       triggerAdhan(next.label + ' (تجربة)', true);
@@ -1858,7 +2026,7 @@
         if (perm.display !== 'granted') return;
 
         await LN.createChannel({
-          id: 'adhan_channel',
+          id: 'adhan_v3_channel',
           name: 'الأذان ومواقيت الصلاة',
           description: 'تنبيهات الأذان تلقائياً حتى عند قفل الهاتف',
           importance: 5,
@@ -1889,16 +2057,20 @@
             id: idCounter++,
             title: `حان الآن وقت صلاة ${p.label}`,
             body: 'الله أكبر — حيّ على الصلاة، حيّ على الفلاح',
-            channelId: 'adhan_channel',
+            channelId: 'adhan_v3_channel',
             sound: 'adhan',
-            schedule: { at, allowWhileIdle: true, every: 'day' },
+            schedule: { at, allowWhileIdle: true },
             extra: { prayer: p.key }
           });
         }
 
+        const stBox = document.getElementById('native-schedule-status');
         if (notifications.length > 0) {
           await LN.schedule({ notifications });
+          if (stBox) stBox.textContent = `تم جدولة ${toArabicDigits(notifications.length)} منبّهات أذان في نظام أندرويد ✓`;
           showToast('تم ضبط منبّهات الأذان في نظام أندرويد بنجاح');
+        } else if (stBox) {
+          stBox.textContent = 'لم يتم تفعيل أي صلاة للأذان بعد';
         }
       } catch (err) {
         console.warn('Native Adhan schedule error:', err);
